@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>الحارس الذكي — AL-HARIS Smart Safety</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {margin:0; padding:0; font-family:'Cairo','Inter',sans-serif; background:#0f172a; color:#e5e7eb;}
+    header {padding:20px; display:flex; justify-content:space-between; align-items:center;}
+    header h1 {margin:0; font-size:28px; color:#22c55e;}
+    .lang-btn {padding:8px 14px; background:#22c55e; color:#0f172a; border:none; border-radius:6px; cursor:pointer; font-weight:bold;}
+    .hero {text-align:center; padding:40px 20px;}
+    .hero h2 {font-size:26px; margin-bottom:10px;}
+    .hero p {color:#94a3b8; font-size:18px;}
+    .btn {display:inline-block; margin:10px; padding:12px 20px; background:#22c55e; color:#0f172a; font-weight:bold; border-radius:8px; text-decoration:none;}
+    .section {padding:40px 20px;}
+    .steps {display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px;}
+    .step {background:#111827; border:1px solid #1f2937; border-radius:12px; padding:20px; text-align:center;}
+    .step h3 {margin:0 0 10px; color:#22c55e;}
+    .step p {color:#94a3b8;}
+    footer {text-align:center; padding:20px; border-top:1px solid #1f2937; color:#94a3b8; margin-top:40px;}
+    @media(max-width:900px){.steps{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="title">الحارس الذكي</h1>
+    <button class="lang-btn" onclick="toggleLang()">English</button>
+  </header>
+
+  <section class="hero">
+    <h2 id="subtitle">اكتشف. قرر. افصل.</h2>
+    <p id="desc">الحارس الذكي يدمج بين الكاميرا الحرارية والبصرية مع قاطع دورة انتقائي يعمل بالمرحلات ليقطع الكهرباء فقط عن الغرفة المعرضة للخطر.</p>
+    <a href="#contact" class="btn" id="cta1">اطلب عرض تجريبي</a>
+    <a href="#how" class="btn" id="cta2">كيف يعمل</a>
+  </section>
+
+  <section id="how" class="section">
+    <h2 style="text-align:center" id="stepsTitle">مراحل العمل</h2>
+    <div class="steps">
+      <div class="step">
+        <h3 id="s1">الخطوة الأولى</h3>
+        <p id="s1desc">الكاميرا الهجينة تلتقط ارتفاع حرارة سلك الشاحن (70°).</p>
+        <img src="step1.png" alt="Step 1" style="max-width:100%;border-radius:8px;margin-top:10px;">
+      </div>
+      <div class="step">
+        <h3 id="s2">الخطوة الثانية</h3>
+        <p id="s2desc">جهاز الحارس الذكي يعرض تحذير ويُضيء مصباح أحمر.</p>
+        <img src="step2.png" alt="Step 2" style="max-width:100%;border-radius:8px;margin-top:10px;">
+      </div>
+      <div class="step">
+        <h3 id="s3">الخطوة الثالثة</h3>
+        <p id="s3desc">القاطع الانتقائي الآلي يعمل بالمرحلات ويقطع التيار عن غرفة النوم فقط.</p>
+        <img src="step3.png" alt="Step 3" style="max-width:100%;border-radius:8px;margin-top:10px;">
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2 style="text-align:center" id="contactTitle">للتواصل التجاري</h2>
+    <p style="text-align:center;color:#94a3b8" id="contactDesc">هل ترغب في الترخيص أو التوزيع أو تجربة تجريبية؟ شاركنا بياناتك وسنتواصل معك.</p>
+    <form style="max-width:600px;margin:0 auto;display:grid;gap:12px">
+      <input type="text" placeholder="الاسم الكامل" required>
+      <input type="email" placeholder="البريد الإلكتروني" required>
+      <input type="text" placeholder="اسم الشركة">
+      <textarea placeholder="رسالتك" rows="4"></textarea>
+      <button type="submit" class="btn" id="sendBtn">إرسال الطلب</button>
+    </form>
+  </section>
+
+  <footer>
+    © <span id="y"></span> الحارس الذكي — ابتكار مصطفى مهدي كاظم  
+    <br id="footerLine">تصميم استباقي، تكامل سلس، حماية فعّالة
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    function toggleLang(){
+      const langBtn = document.querySelector('.lang-btn');
+      if(document.documentElement.lang === 'ar'){
+        document.documentElement.lang = 'en';
+        document.documentElement.dir = 'ltr';
+        langBtn.textContent = 'العربية';
+        document.getElementById('title').textContent = 'AL-HARIS Smart Safety';
+        document.getElementById('subtitle').textContent = 'Detect. Decide. Disconnect.';
+        document.getElementById('desc').textContent = 'AL-HARIS combines hybrid IR-visual sensing with relay-based selective cutoff to prevent fires.';
+        document.getElementById('cta1').textContent = 'Request Demo';
+        document.getElementById('cta2').textContent = 'How it Works';
+        document.getElementById('stepsTitle').textContent = 'How it Works';
+        document.getElementById('s1').textContent = 'Step 1';
+        document.getElementById('s1desc').textContent = 'Hybrid camera detects overheating at charger cable (70°C).';
+        document.getElementById('s2').textContent = 'Step 2';
+        document.getElementById('s2desc').textContent = 'AL-HARIS displays warning and red LED.';
+        document.getElementById('s3').textContent = 'Step 3';
+        document.getElementById('s3desc').textContent = 'Relay-based breaker cuts power only to bedroom.';
+        document.getElementById('contactTitle').textContent = 'Business Inquiries';
+        document.getElementById('contactDesc').textContent = 'Interested in licensing, distribution, or pilot deployment? Share your details and we will contact you.';
+        document.getElementById('sendBtn').textContent = 'Send Request';
+        document.getElementById('footerLine').textContent = 'Proactive design, seamless integration, effective protection';
+      } else {
+        document.documentElement.lang = 'ar';
+        document.documentElement.dir = 'rtl';
+        langBtn.textContent = 'English';
+        document.getElementById('title').textContent = 'الحارس الذكي';
+        document.getElementById('subtitle').textContent = 'اكتشف. قرر. افصل.';
+        document.getElementById('desc').textContent = 'الحارس الذكي يدمج بين الكاميرا الحرارية والبصرية مع قاطع دورة انتقائي يعمل بالمرحلات ليقطع الكهرباء فقط عن الغرفة المعرضة للخطر.';
+        document.getElementById('cta1').textContent = 'اطلب عرض تجريبي';
+        document.getElementById('cta2').textContent = 'كيف يعمل';
+        document.getElementById('stepsTitle').textContent = 'مراحل العمل';
+        document.getElementById('s1').textContent = 'الخطوة الأولى';
+        document.getElementById('s1desc').textContent = 'الكاميرا الهجينة تلتقط ارتفاع حرارة سلك الشاحن (70
